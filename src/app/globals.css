@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Noto Sans Sinhala";
+  src: url("/fonts/NotoSansSinhala.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0964-0965, U+0D81-0DF4, U+1CF2, U+200C-200D, U+25CC;
+}
+
+@theme {
+  --color-ink-950: #07070a;
+  --color-ink-900: #0b0b0f;
+  --color-ink-800: #111116;
+  --color-ink-700: #17171e;
+  --color-ink-600: #22222b;
+  --color-ink-500: #2f2f3a;
+  --color-ink-300: #8b8b9a;
+  --color-ink-100: #ececf2;
+  --color-brand-700: #b30018;
+  --color-brand-600: #d3101f;
+  --color-brand-500: #ef2b3d;
+  --color-brand-400: #ff4d5e;
+  --color-brand-300: #ff8591;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-ink-950);
+  color: var(--color-ink-100);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Sinhala", "Nirmala UI", "Iskoola Pota", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100dvh;
+  background-image:
+    radial-gradient(900px 500px at 85% -10%, rgba(239, 43, 61, 0.18), transparent 60%),
+    radial-gradient(700px 400px at -10% 110%, rgba(239, 43, 61, 0.1), transparent 60%);
+  background-attachment: fixed;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+::selection {
+  background: rgba(239, 43, 61, 0.55);
+  color: #fff;
+}
+
+textarea,
+select,
+button,
+input {
+  font: inherit;
+}
+
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-500) transparent;
+}
+
+.sinhala {
+  font-family: "Noto Sans Sinhala", "Nirmala UI", "Iskoola Pota", "Sinhala MN", sans-serif;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pop {
+  animation: pop 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop {
+    animation: none;
+  }
+}

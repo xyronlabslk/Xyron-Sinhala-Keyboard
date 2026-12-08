@@ -1,0 +1,43 @@
+{
+  "name": "xyron-sinhala-keyboard",
+  "productName": "Xyron Sinhala Keyboard",
+  "version": "1.0.0",
+  "description": "Singlish to Sinhala Unicode, Legacy (FM) and ISI font converter – desktop app by Xyron Labs",
+  "author": "Xyron Labs by Inuka Sanjula",
+  "license": "MIT",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:web": "node ../scripts/build-static.mjs",
+    "build:windows": "node ../scripts/build-static.mjs && electron-builder --win nsis portable --x64",
+    "dist": "electron-builder --win nsis portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "lk.xyronlabs.sinhalakeyboard",
+    "productName": "Xyron Sinhala Keyboard",
+    "copyright": "Xyron Labs by Inuka Sanjula",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "app/**/*", "package.json"],
+    "win": {
+      "icon": "build/icon.png",
+      "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Xyron Sinhala Keyboard",
+      "artifactName": "Xyron-Sinhala-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "Xyron-Sinhala-Portable-${version}.exe"
+    }
+  }
+}
